@@ -1,0 +1,140 @@
+﻿ <!DOCTYPE html>
+ <html lang="zh-CN">
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>营养膳食计算器</title>
+ <link rel="stylesheet" href="styles.css">
+ </head>
+ <body>
+ 
+ <div id="app-layout">
+   <aside id="sidebar">
+     <div class="sidebar-header">营养膳食计算器</div>
+     <nav class="sidebar-nav">
+      <button class="nav-btn active" data-page="overview"><span class="nav-icon"></span>今日概览</button>
+      <button class="nav-btn" data-page="recipes"><span class="nav-icon"></span>菜品管理</button>
+      <button class="nav-btn" data-page="profile"><span class="nav-icon"></span>个人配置</button>
+      <button class="nav-btn" data-page="ingredients"><span class="nav-icon"></span>食材库</button>
+      <button class="nav-btn" data-page="history"><span class="nav-icon"></span>历史查询</button>
+    </nav>
+    <div id="sidebar-footer">营养膳食计算器 v1</div>
+  </aside>
+ 
+   <main id="main-content">
+ 
+     <!-- ========== 今日概览（含饮食记录） ========== -->
+     <section id="page-overview" class="page active">
+       <h2 class="page-title">今日概览 <span id="overview-date"></span></h2>
+       <div id="overview-no-profile" class="empty-state" style="display:none"></div>
+       <div id="overview-content" style="display:none">
+ 
+         <div class="summary-grid" id="summary-grid">
+           <div class="summary-card" data-nutrient="kcal"><div class="summary-label"><span class="nutri-icon">&#x1F525;</span>热量</div><div class="summary-bar"><div class="summary-fill"></div></div><div class="summary-numbers"><span class="actual">0</span> / <span class="target">0</span> kcal <span class="remain">余量 0</span></div></div>
+           <div class="summary-card" data-nutrient="protein"><div class="summary-label"><span class="nutri-icon">&#x1F9E0;</span>蛋白质</div><div class="summary-bar"><div class="summary-fill"></div></div><div class="summary-numbers"><span class="actual">0</span> / <span class="target">0</span> g <span class="remain">余量 0</span></div></div>
+           <div class="summary-card" data-nutrient="carb"><div class="summary-label"><span class="nutri-icon">&#x1F35E;</span>碳水</div><div class="summary-bar"><div class="summary-fill"></div></div><div class="summary-numbers"><span class="actual">0</span> / <span class="target">0</span> g <span class="remain">余量 0</span></div></div>
+           <div class="summary-card" data-nutrient="fat"><div class="summary-label"><span class="nutri-icon">&#x1F969;</span>脂肪</div><div class="summary-bar"><div class="summary-fill"></div></div><div class="summary-numbers"><span class="actual">0</span> / <span class="target">0</span> g <span class="remain">余量 0</span></div></div>
+         </div>
+ 
+        <div id="inline-meal">
+          <h3 class="inline-meal-title">今日饮食</h3>
+          <div id="meal-member-bar" class="meal-member-bar"></div>
+          <div class="meal-selector">
+            <label class="date-label">日期: <input type="date" id="meal-date"></label>
+            <button id="meal-save-btn" class="btn-primary">保存</button>
+          </div>
+          <div id="meal-type-bar" class="meal-type-bar">
+          </div>
+          <div id="meal-recipes-list"></div>
+           <div class="meal-actions">
+             <button id="meal-add-recipe">+ 添加菜品</button>
+             <button id="meal-new-recipe">+ 新建菜品</button>
+           </div>
+           <div id="meal-subtotal" class="meal-subtotal"></div>
+         </div>
+ 
+       </div>
+     <div id="seasoning-add-btn" style="display:none"></div></section>
+ 
+     <!-- ========== 菜品管理 ========== -->
+     <section id="page-recipes" class="page">
+       <h2 class="page-title">菜品管理</h2>
+       <div class="recipes-toolbar"><button id="recipe-add-btn">+ 新建菜品</button></div>
+       <div id="recipes-list"></div>
+     </section>
+ 
+     <!-- ========== 个人配置 ========== -->
+     <section id="page-profile" class="page">
+       <h2 class="page-title">个人配置</h2>
+       <div id="member-list"></div>
+       <div id="member-form-area" class="profile-form"></div>
+       <div id="member-form-fields" style="display:none;">
+       <div class="profile-form">
+         <div class="form-row">
+           <label>成员姓名: <input type="text" id="profile-name"></label>
+           <label>性别:<select id="profile-gender"><option value="male">男</option><option value="female">女</option></select></label>
+           <label>年龄: <input type="number" id="profile-age" min="1" max="120"></label>
+         </div>
+         <div class="form-row">
+           <label>身高 (cm): <input type="number" id="profile-height" min="50" max="250"></label>
+           <label>体重 (kg): <input type="number" id="profile-weight" min="10" max="300"></label>
+         </div>
+         <div class="form-row">
+           <label>活动系数:<select id="profile-activity"><option value="sedentary">久坐 (1.2)</option><option value="light">轻度 (1.375)</option><option value="moderate">中度 (1.55)</option><option value="active">活跃 (1.725)</option><option value="very_active">高强度 (1.9)</option></select></label>
+           <label>目标:<select id="profile-goal"><option value="maintain">保持</option><option value="lose_fat">减脂</option><option value="gain_muscle">增肌</option></select></label>
+         </div>
+         <div class="form-row" id="deficit-row" style="display:none;">
+           <label>热量缺口 (kcal/日): <input type="number" id="profile-deficit" min="50" max="1500" step="50" value="400"></label>
+         </div>
+       </div>
+       <h3>每日推荐摄入量</h3>
+       <div id="profile-targets" class="targets-display"></div>
+       <div class="profile-actions">
+         <button id="profile-save-btn" class="btn-primary">保存配置</button>
+         <button id="profile-export-btn">导出数据</button>
+         <button id="profile-import-btn">导入数据</button>
+         <input type="file" id="profile-import-input" accept=".json" style="display:none">
+       </div>
+       </div>
+     </section>
+ 
+     <!-- ========== 食材库 ========== -->
+     <section id="page-ingredients" class="page">
+       <h2 class="page-title">食材库</h2>
+       <div class="ing-toolbar">
+         <input type="text" id="ing-search" placeholder="搜索食材...">
+         <div class="ing-categories" id="ing-categories"></div>
+       </div>
+       <div id="ing-list"></div>
+       <button id="ing-add-custom">+ 添加自定义食材</button>
+     </section>
+ 
+     <!-- ========== 历史查询 ========== -->
+     <section id="page-history" class="page">
+       <h2 class="page-title">历史查询</h2>
+       <div class="history-selector">
+         <label>从: <input type="date" id="history-from"></label>
+         <label>到: <input type="date" id="history-to"></label>
+         <button id="history-query-btn">查询</button>
+       </div>
+       <div id="history-results"></div>
+     </section>
+ 
+   </main>
+ </div>
+ 
+ <!-- 菜品选择弹窗 -->
+ <div id="modal-overlay" class="modal-overlay" style="display:none">
+   <div class="modal">
+     <div class="modal-header">
+       <span class="modal-title">选择菜品</span>
+       <button class="modal-close">&times;</button>
+     </div>
+     <div class="modal-body" id="modal-body"></div>
+   </div>
+ </div>
+ 
+ <script src="data.js"></script>
+ <script src="app.js"></script>
+ </body>
+ </html>
